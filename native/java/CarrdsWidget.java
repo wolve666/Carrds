@@ -1,4 +1,4 @@
-package it.educk.carrds;
+package it.fscreations.carrds;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

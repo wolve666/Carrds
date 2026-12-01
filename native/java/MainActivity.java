@@ -1,4 +1,4 @@
-package it.educk.carrds;
+package it.fscreations.carrds;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

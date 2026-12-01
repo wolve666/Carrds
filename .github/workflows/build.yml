@@ -30,7 +30,7 @@ jobs:
 
       - name: Codice nativo (widget, luminosità), manifest, versione
         run: |
-          J=android/app/src/main/java/it/educk/carrds
+          J=android/app/src/main/java/it/fscreations/carrds
           R=android/app/src/main/res
           mkdir -p $J $R/layout $R/xml $R/drawable
           cp native/java/*.java $J/
