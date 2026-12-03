@@ -2,12 +2,16 @@
 <html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
+<!-- canale di distribuzione, scritto dalla compilazione: 'play' (Google Play) oppure 'github' (APK) -->
+<script src="app-config.js"></script>
 <script>
 // versione dell'app e della parte Android (APPN si alza solo quando cambiano native/, build.yml o i permessi)
-var APPV = '2.5', APPN = 3;
+var APPV = '2.6', APPN = 4;
 // aggiornamenti in app: se è stata scaricata una versione più nuova e compatibile, parte quella al posto di questa
 (function(){
   if(window.__LIVE) return;
+  // su Google Play gli aggiornamenti arrivano solo dallo store
+  if(window.CHANNEL === 'play'){ try{ ['carrds-live','carrds-livever','carrds-liven','carrds-liveok'].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} return; }
   window.BUNDLEV = APPV; window.BUNDLEN = APPN;
   try{
     var L = localStorage, h = L.getItem('carrds-live'), v = L.getItem('carrds-livever'), n = +L.getItem('carrds-liven') || 1;
@@ -1098,7 +1102,10 @@ function showVer(){
   const v = $('#ver'); v.classList.toggle('upd', !!UPD.remote);
   v.textContent = UPD.remote ? 'v' + APP_VERSION + ' · aggiorna' : 'v' + APP_VERSION;
 }
+const PLAY = window.CHANNEL === 'play';
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=it.fscreations.carrds';
 async function checkUpdate(manual){
+  if(PLAY){ if(manual) location.href = PLAY_URL; return; }
   if(!navigator.onLine){ if(manual) toast('Serve la connessione per verificare'); return; }
   if(manual) toast('Verifico gli aggiornamenti…');
   try{
@@ -1143,6 +1150,7 @@ function applyUpdate(){
 }
 $('#ver').addEventListener('click', () => UPD.remote ? applyUpdate() : checkUpdate(true));
 $('#b-update').addEventListener('click', () => UPD.remote ? applyUpdate() : checkUpdate(true));
+if(PLAY) $('#b-update').textContent = 'Aggiornamenti su Google Play';
 (function(){
   // avvio riuscito: la versione scaricata in app è buona
   setTimeout(() => { try{ if(window.__LIVE) localStorage.setItem('carrds-liveok', '1'); }catch(e){} }, 4000);

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-2.4-D7263D" alt="Versione 2.4">
+  <img src="https://img.shields.io/badge/versione-2.6-D7263D" alt="Versione 2.6">
   <img src="https://img.shields.io/badge/Android-APK-46AAF5" alt="App Android">
   <img src="https://img.shields.io/badge/funziona-offline-2E9E5B" alt="Funziona offline">
   <img src="https://img.shields.io/badge/dati-solo%20sul%20telefono-3A3F4B" alt="Dati solo sul telefono">
@@ -212,7 +212,7 @@ Carrds/
 
 In cima a `www/index.html` c’è la riga:
 ```js
-var APPV = '2.4', APPN = 2;
+var APPV = '2.6', APPN = 4;
 ```
 - **`APPV`** è la versione mostrata accanto al nome: si alza a **ogni** aggiornamento.
 - **`APPN`** è la versione della parte Android: si alza **solo** quando cambiano `native/`, `build.yml` o i permessi.
@@ -222,6 +222,12 @@ Dopo aver caricato i file su GitHub, GitHub Actions compila l’APK e pubblica l
 - **se `APPN` è cambiato**, l’app scarica la nuova APK da installare.
 
 L’app controlla da sola all’avvio e propone **Aggiorna / Dopo**; si può anche toccare la versione accanto al nome. Se una versione scaricata non partisse, al riavvio successivo l’app torna da sola a quella installata.
+
+Ogni compilazione produce due file nella release:
+- **`Carrds.apk`**: la versione GitHub, che si aggiorna da sola come descritto sopra;
+- **`Carrds-play.aab`**: la versione per Google Play, che si aggiorna **solo dallo store** (la versione accanto al nome apre la pagina di Google Play).
+
+Materiale per lo store (testi, grafica, passaggi nella Play Console): cartella [`store/`](store/scheda-play.md). Informativa privacy: [`privacy.html`](https://wolve666.github.io/Carrds/privacy.html).
 
 Segreti richiesti nel repository (*Settings → Secrets and variables → Actions*):
 - `KEYSTORE_B64`: la chiave di firma codificata in base64.
@@ -248,6 +254,8 @@ La chiave va conservata fuori dal repository: senza, Android non accetta gli agg
 
 | Versione | Novità |
 |---|---|
+| **2.6** | Pronta per Google Play: Capacitor 8 (Android 16), AAB firmato per lo store, versione Play aggiornata solo dallo store, informativa privacy; icona neon ridimensionata (serve la nuova APK) |
+| **2.5** | Nuova icona neon; widget con logo alternativo per le tessere con logo Brandfetch |
 | **2.4** | Backup su file: condividi, salva in Download/Carrds, ripristina da file (serve la nuova APK) |
 | **2.3** | Aggiornamenti dentro l’app: se cambia solo la pagina non serve scaricare l’APK (questa va installata ancora come APK) |
 | **2.2** | Retro della tessera compatto, animazioni più fluide, luminosità come opzione, loghi dei siti anche nel widget, icona corretta |
