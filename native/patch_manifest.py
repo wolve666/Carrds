@@ -1,9 +1,15 @@
-# Aggiunge al manifest Android: fotocamera, apertura da widget (carrds://) e il widget stesso
+# Aggiunge al manifest Android: fotocamera, posizione, apertura da widget (carrds://) e il widget stesso
 p = 'android/app/src/main/AndroidManifest.xml'
 s = open(p, encoding='utf-8').read()
 perm = '<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n'
 if 'permission.CAMERA' not in s:
     s = s.replace('<application', perm + '    <application', 1)
+# posizione solo mentre l'app è aperta: serve per suggerire la tessera del negozio in cui ci si trova
+geo = ('<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n'
+       '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n'
+       '    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n')
+if 'ACCESS_FINE_LOCATION' not in s:
+    s = s.replace('<application', geo + '    <application', 1)
 link = ('<intent-filter>\n'
         '                <action android:name="android.intent.action.VIEW" />\n'
         '                <category android:name="android.intent.category.DEFAULT" />\n'

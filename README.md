@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-2.6-D7263D" alt="Versione 2.6">
+  <img src="https://img.shields.io/badge/versione-2.7.0-D7263D" alt="Versione 2.7.0">
   <img src="https://img.shields.io/badge/Android-APK-46AAF5" alt="App Android">
   <img src="https://img.shields.io/badge/funziona-offline-2E9E5B" alt="Funziona offline">
   <img src="https://img.shields.io/badge/dati-solo%20sul%20telefono-3A3F4B" alt="Dati solo sul telefono">
@@ -212,7 +212,7 @@ Carrds/
 
 In cima a `www/index.html` c’è la riga:
 ```js
-var APPV = '2.6', APPN = 4;
+var APPV = '2.7.0', APPN = 5;
 ```
 - **`APPV`** è la versione mostrata accanto al nome: si alza a **ogni** aggiornamento.
 - **`APPN`** è la versione della parte Android: si alza **solo** quando cambiano `native/`, `build.yml` o i permessi.
@@ -254,6 +254,7 @@ La chiave va conservata fuori dal repository: senza, Android non accetta gli agg
 
 | Versione | Novità |
 |---|---|
+| **2.7.0** | Tessera suggerita con la posizione: Carrds impara dove usi ogni tessera e quando ci torni la mette in cima con un alone dorato (opzione in ⋯, posizione solo sul telefono). Nuova numerazione delle versioni (serve la nuova APK) |
 | **2.6** | Pronta per Google Play: Capacitor 8 (Android 16), AAB firmato per lo store, versione Play aggiornata solo dallo store, informativa privacy; icona neon ridimensionata (serve la nuova APK) |
 | **2.5** | Nuova icona neon; widget con logo alternativo per le tessere con logo Brandfetch |
 | **2.4** | Backup su file: condividi, salva in Download/Carrds, ripristina da file (serve la nuova APK) |

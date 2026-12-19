@@ -62,7 +62,7 @@ I marchi e i loghi dei negozi appartengono ai rispettivi proprietari e servono s
 **Annunci:** l'app **non** contiene annunci.
 **Accesso all'app:** tutte le funzioni sono disponibili senza credenziali.
 **App governative / finanziarie / sanitarie:** No.
-**Autorizzazioni:** solo fotocamera (lettura codici) e internet: nessuna dichiarazione speciale richiesta.
+**Autorizzazioni:** fotocamera (lettura codici), posizione solo in primo piano (tessera suggerita, facoltativa) e internet. Nessuna posizione in background: nessuna dichiarazione speciale richiesta. Sicurezza dei dati: la posizione resta sul dispositivo, quindi non è un dato raccolto.
 
 ## Percorso per un account personale nuovo
 
