@@ -6,7 +6,7 @@
 <script src="app-config.js"></script>
 <script>
 // versione dell'app e della parte Android (APPN si alza solo quando cambiano native/, build.yml o i permessi)
-var APPV = '2.7.1', APPN = 5;
+var APPV = '2.7.2', APPN = 5;
 // aggiornamenti in app: se è stata scaricata una versione più nuova e compatibile, parte quella al posto di questa
 (function(){
   if(window.__LIVE) return;
@@ -45,14 +45,19 @@ var APPV = '2.7.1', APPN = 5;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+  --bar:#FFFFFF; --bar-line:#F7D3D8;
 }
 :root[data-theme="wallet"]{
+  --bar:#6B3516; --bar-line:#E9A84A;
   --bg:#58B6F7; --sheet:rgba(74,168,240,.96); --surface:#FFF4DE; --ink:#2B1608; --muted:#3B2A1C;
   --red:#8B4A22; --red-soft:#E9A84A; --on-red:#FFF4DE; --halo:rgba(92,46,18,.35);
   --pat:0; --blob:rgba(255,255,255,.22);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
+  --bar:#000000; --bar-line:#3A0E15;
   --bg:#000000; --sheet:rgba(0,0,0,.92); --surface:#120608; --ink:#F6E9EB; --muted:#B88E94;
   --red:#FF3B52; --red-soft:#3A0E15; --on-red:#FFFFFF; --halo:rgba(255,59,82,.42);
   --pat:.11; --blob:rgba(255,59,82,.14);
@@ -67,6 +72,15 @@ body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
 body.locked{overflow:hidden}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* barre di sistema Android: fasce piene, sopra a tutto, così orologio e tasti non si confondono mai con le tessere.
+   sinistra/destra servono con il telefono in orizzontale */
+.sysbar{position:fixed;z-index:90;background:var(--bar);pointer-events:none;transition:background-color .3s}
+.sysbar.t{top:0;left:0;right:0;height:env(safe-area-inset-top,0px)}
+.sysbar.b{bottom:0;left:0;right:0;height:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 var(--bar-line)}
+.sysbar.l{top:0;bottom:0;left:0;width:env(safe-area-inset-left,0px)}
+.sysbar.r{top:0;bottom:0;right:0;width:env(safe-area-inset-right,0px)}
+body.scanning{--bar:#000000;--bar-line:#000000}
 
 /* sfondo */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -177,7 +191,7 @@ h1{font-size:2.7rem;font-weight:800;letter-spacing:-.04em;margin:0;flex:1;line-h
 .empty p{font-size:1.15rem;margin:0 0 1rem}
 
 /* fogli */
-.sheet{position:fixed;inset:0;z-index:20;background:var(--sheet);
+.sheet{position:fixed;inset:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);z-index:20;background:var(--sheet);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto;
   padding:calc(env(safe-area-inset-top,0px) + 1rem) 1rem calc(env(safe-area-inset-bottom,0px) + 1.5rem);
   animation:rise .2s ease-out}
@@ -243,6 +257,7 @@ textarea{min-height:8rem;font-size:.85rem;resize:vertical}
 </head>
 <body>
 
+<div class="sysbar t" aria-hidden="true"></div><div class="sysbar b" aria-hidden="true"></div><div class="sysbar l" aria-hidden="true"></div><div class="sysbar r" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true">
   <svg xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -448,8 +463,18 @@ $('#theme-btn').addEventListener('click', () => {
 });
 
 /* ---------- elenco ---------- */
-function syncThemeColor(){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = ({dark:'#000000', wallet:'#58B6F7'})[document.documentElement.dataset.theme] || '#FFFFFF'; }
+function syncThemeColor(){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = ({dark:'#000000', wallet:'#58B6F7'})[document.documentElement.dataset.theme] || '#FFFFFF'; syncBars(); }
+/* icone di sistema (orologio, tasti) chiare o scure secondo il tema dell'app, non secondo quello del telefono */
+function syncBars(){
+  const SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.SystemBars; if(!SB) return;
+  const dark = document.body.classList.contains('scanning') || document.documentElement.dataset.theme !== 'light';
+  // WebView vecchie: le fasce le disegna Android con il tema del telefono, quindi lascio decidere a lui
+  const drawn = document.querySelector('.sysbar.t').offsetHeight + document.querySelector('.sysbar.b').offsetHeight > 0;
+  try{ SB.setStyle({style: !drawn ? 'DEFAULT' : dark ? 'DARK' : 'LIGHT'}).catch(() => {}); }catch(e){}
+}
 syncThemeColor();
+addEventListener('resize', syncBars);
+addEventListener('load', () => setTimeout(syncBars, 300));   // gli spazi delle barre arrivano dopo l'avvio
 function cardStyle(c){ return '--c:'+c.color+';--t:'+textOn(c.color)+(c.img ? ';background-image:url('+c.img+')' : ''); }
 function render(){
   const s = $('#search'), w = $('#wallet');
@@ -540,6 +565,7 @@ function applyState(s){
   s = s || {};
   document.querySelectorAll('.sheet').forEach(x => x.hidden = true);
   if(s.sheet !== '#scan') stopScan();
+  document.body.classList.toggle('scanning', s.sheet === '#scan'); syncBars();
   if(s.sheet){ $(s.sheet).hidden = false; document.body.classList.add('locked'); }
   else document.body.classList.remove('locked');
   setExpanded(s.ex || null, !!s.fl);
