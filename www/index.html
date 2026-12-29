@@ -6,7 +6,7 @@
 <script src="app-config.js"></script>
 <script>
 // versione dell'app e della parte Android (APPN si alza solo quando cambiano native/, build.yml o i permessi)
-var APPV = '2.7.0', APPN = 5;
+var APPV = '2.7.1', APPN = 5;
 // aggiornamenti in app: se è stata scaricata una versione più nuova e compatibile, parte quella al posto di questa
 (function(){
   if(window.__LIVE) return;
@@ -87,6 +87,7 @@ main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:1.25rem 1
 header{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
 .ver{background:transparent;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:600;letter-spacing:0;color:var(--muted);vertical-align:middle;
   border:1.5px solid var(--red-soft);border-radius:999px;padding:.15rem .5rem;margin-left:.2rem;position:relative;top:-.35rem}
+.ver::after{content:"";position:absolute;inset:-14px -8px}  /* area di tocco comoda, aspetto invariato */
 .checks{list-style:none;padding:0;margin:.6rem 0 0}
 .checks li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--red-soft)}
 .checks b{font-weight:600}
@@ -135,13 +136,13 @@ h1{font-size:2.7rem;font-weight:800;letter-spacing:-.04em;margin:0;flex:1;line-h
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
 .haslogo .tag,.photo .tag{display:block}
 .slot.ex .tag{font-size:1rem;top:.75rem;right:.75rem;padding:.38rem .8rem}
-.star{position:absolute;left:.5rem;top:.4rem;font-size:.85rem;color:#FFD36A;text-shadow:0 1px 3px rgba(0,0,0,.7);z-index:1}
+.star{position:absolute;left:.45rem;top:.45rem;font-size:.8rem;line-height:1;color:#FFD36A;background:rgba(10,10,14,.62);padding:.24rem .34rem;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
 /* tessera del negozio in cui ti trovi: alone dorato che pulsa */
 .slot.near .front{box-shadow:0 0 0 2.5px #F7C948,0 0 26px 8px rgba(247,201,72,.7);animation:aura 1.8s ease-in-out infinite}
 @keyframes aura{50%{box-shadow:0 0 0 2.5px #FFE08A,0 0 38px 14px rgba(247,201,72,.95)}}
 .here{display:none;position:absolute;right:.5rem;bottom:.45rem;z-index:1;background:linear-gradient(135deg,#FFE08A,#E0A800);color:#3A2600;font-family:inherit;font-weight:800;font-size:.7rem;line-height:1;padding:.3rem .55rem;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .slot.near .here{display:block}
-.slot.ex .here{font-size:.85rem;right:.75rem;bottom:.7rem}
+.slot.ex .here{font-size:.85rem;right:.75rem;bottom:3.1rem}
 @media (prefers-reduced-motion: reduce){.slot.near .front{animation:none}}
 .hd{position:absolute;top:.3rem;right:.3rem;font:800 .62rem/1 inherit;font-style:normal;background:#2E9E5B;color:#fff;padding:.18rem .35rem;border-radius:6px}
 .card{appearance:none;border:0;padding:0;text-align:left;width:100%;aspect-ratio:1.586;
@@ -153,7 +154,10 @@ h1{font-size:2.7rem;font-weight:800;letter-spacing:-.04em;margin:0;flex:1;line-h
 .side.card{aspect-ratio:auto;height:100%}
 .slot.ex .card:active{transform:none}
 .card .name{position:absolute;left:.75rem;right:.75rem;bottom:.6rem;font-size:1.05rem;font-weight:800;
-  letter-spacing:-.01em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  letter-spacing:-.01em;line-height:1.12;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* tessera aperta: il nome resta sopra il riquadro del codice */
+.slot.ex .card .name{bottom:3.1rem;font-size:1.7rem}
+.slot.near.ex .card .name{right:6rem}
 .card .tail{position:absolute;top:.55rem;right:.7rem;font-size:.75rem;opacity:.8;font-variant-numeric:tabular-nums}
 .card::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.28)}
 .flogo{position:absolute;left:9%;top:9%;width:82%;height:82%;object-fit:contain;display:block}
@@ -207,7 +211,7 @@ input[type=text],select,textarea{width:100%;padding:.85rem;border-radius:14px;bo
 input[type=text]:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 14px var(--halo)}
 textarea{min-height:8rem;font-size:.85rem;resize:vertical}
 .swatches{display:flex;flex-wrap:wrap;gap:.6rem}
-.sw{width:2.4rem;height:2.4rem;border-radius:50%;border:1.5px solid var(--red-soft);background:var(--c)}
+.sw{width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid var(--red-soft);background:var(--c)}
 .sw[aria-pressed="true"]{outline:3px solid var(--red);outline-offset:3px}
 .face{display:flex;gap:.8rem;align-items:center}
 .thumb{width:7rem;aspect-ratio:1.586;border-radius:10px;background:var(--c) center/cover;flex:none;border:1.5px solid var(--red-soft)}
@@ -310,7 +314,7 @@ textarea{min-height:8rem;font-size:.85rem;resize:vertical}
     <div class="face">
       <div class="thumb" id="f-thumb"></div>
       <div class="row">
-        <button class="btn primary" id="f-logo">Cerca logo</button>
+        <button class="btn" id="f-logo">Cerca logo</button>
         <button class="btn" id="f-face">Fotografa il fronte</button>
       </div>
     </div>
